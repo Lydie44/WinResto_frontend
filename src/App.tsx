@@ -1,15 +1,26 @@
-// App.tsx
 import { useState } from "react";
+import { LoginPage } from "./pages/LoginPage";
 import { WaiterApp } from "./components/waiter/WaiterApp";
 
 function App() {
-  const [showWaiter, setShowWaiter] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  if (!showWaiter) {
-    return <div>Page d'acceuil</div>;
+  console.log("📊 App - isAuthenticated:", isAuthenticated);
+
+  if (!isAuthenticated) {
+    return <LoginPage onLogin={() => {
+      console.log("✅ onLogin appelé !");
+      setIsAuthenticated(true);
+    }} />;
   }
 
-  return <WaiterApp onBack={() => setShowWaiter(false)} />;
+  console.log("🌴 Affichage WaiterApp");
+  return <WaiterApp onBack={() => {
+    console.log("🔙 Déconnexion");
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setIsAuthenticated(false);
+  }} />;
 }
 
 export default App;

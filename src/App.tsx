@@ -1,26 +1,37 @@
-import { useState } from "react";
-import { LoginPage } from "./pages/LoginPage";
-import { WaiterApp } from "./components/waiter/WaiterApp";
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LoginPage } from './pages/LoginPage';
+import { WaiterApp } from './components/waiter/WaiterApp';
 
-function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+function AppContent() {
+  const { isAuthenticated, isLoading } = useAuth();
 
-  console.log("📊 App - isAuthenticated:", isAuthenticated);
+  console.log("📊 App - isAuthenticated:", isAuthenticated, "isLoading:", isLoading);
 
-  if (!isAuthenticated) {
-    return <LoginPage onLogin={() => {
-      console.log("✅ onLogin appelé !");
-      setIsAuthenticated(true);
-    }} />;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#0F172A]">
+        <div className="text-white/60">Chargement...</div>
+      </div>
+    );
   }
 
-  console.log("🌴 Affichage WaiterApp");
+  if (!isAuthenticated) {
+    return <LoginPage onLogin={() => window.location.reload()} />;
+  }
+
   return <WaiterApp onBack={() => {
-    console.log("🔙 Déconnexion");
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    setIsAuthenticated(false);
+    window.location.reload();
   }} />;
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  );
 }
 
 export default App;

@@ -17,7 +17,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
     const [isLoading, setIsLoading] = useState(true);
 
-    // Vérifier le token au chargement
     useEffect(() => {
         const checkAuth = async () => {
             if (token) {
@@ -25,7 +24,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                     const userData = await waiterApi.getMe(token);
                     setUser(userData);
                 } catch (error) {
-                    // Token invalide
                     localStorage.removeItem('token');
                     setToken(null);
                     setUser(null);
@@ -33,7 +31,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             }
             setIsLoading(false);
         };
-
         checkAuth();
     }, [token]);
 
@@ -42,6 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
     };
 
     const logout = async () => {
@@ -55,6 +53,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(null);
         setToken(null);
         localStorage.removeItem('token');
+        localStorage.removeItem('user');
     };
 
     return (

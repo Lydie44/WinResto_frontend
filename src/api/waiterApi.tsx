@@ -12,13 +12,15 @@ export interface User {
 export interface Table {
     id: number;
     number: string;
+    name?: string;          
     status: 'available' | 'occupied' | 'reserved' | 'maintenance';
-    zone?: string;
+    zone?: string | { id: number; name: string }; 
+    zone_id?: number;       
     capacity?: number;
+    seats?: number;         
     created_at?: string;
     updated_at?: string;
 }
-
 export interface Category {
     id: number;
     name: string;
